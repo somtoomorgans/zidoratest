@@ -1,0 +1,27 @@
+RewriteEngine On
+# RewriteBase /
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# RewriteCond %{HTTP_HOST} !^www\.
+# RewriteRule .* https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<Files index.php>
+    Order Allow,Deny
+    Allow from all
+    Deny from none
+</Files>
+
+# <FilesMatch "\.(php|php\.|php5|php7|phtml|phar)$">
+#     Order Deny,Allow
+#     Deny from all
+# </FilesMatch>
+
+
+<IfModule mod_php5.c>
+  php_value disable_functions "exec,passthru,shell_exec,system,proc_open,popen,curl_exec,curl_multi_exec,parse_ini_file,show_source"
+</IfModule>
+<IfModule mod_php7.c>
+  php_value disable_functions "exec,passthru,shell_exec,system,proc_open,popen,curl_exec,curl_multi_exec,parse_ini_file,show_source"
+</IfModule>
